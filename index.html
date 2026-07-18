@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Rupa Reddy Kunam's Web and Mobile App Development Portfolio Card.">
+    <title>Day 1 Assignment | Developer Profile</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* Modern Reset and Design System */
+        :root {
+            --bg-color: #0b0f19;
+            --card-bg: rgba(17, 24, 39, 0.7);
+            --card-border: rgba(255, 255, 255, 0.08);
+            --text-primary: #f3f4f6;
+            --text-secondary: #9ca3af;
+            --accent-primary: #6366f1; /* Indigo */
+            --accent-secondary: #a855f7; /* Purple */
+            --accent-glow: rgba(99, 102, 241, 0.15);
+            --font-display: 'Plus Jakarta Sans', sans-serif;
+            --font-body: 'Outfit', sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.12) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(168, 85, 247, 0.12) 0px, transparent 50%);
+            color: var(--text-primary);
+            font-family: var(--font-body);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        /* Glassmorphism Container Card */
+        .profile-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--card-border);
+            border-radius: 24px;
+            width: 100%;
+            max-width: 580px;
+            padding: 40px;
+            box-shadow: 
+                0 20px 40px -15px rgba(0, 0, 0, 0.5),
+                0 0 50px 0px var(--accent-glow);
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
+            position: relative;
+        }
+
+        .profile-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 
+                0 30px 60px -20px rgba(0, 0, 0, 0.6),
+                0 0 60px 10px rgba(168, 85, 247, 0.2);
+            border-color: rgba(255, 255, 255, 0.15);
+        }
+
+        /* Corner Accent Dot */
+        .accent-dot {
+            position: absolute;
+            top: 25px;
+            right: 25px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            box-shadow: 0 0 12px var(--accent-primary);
+        }
+
+        /* Profile Header */
+        .profile-header {
+            margin-bottom: 30px;
+        }
+
+        .tag {
+            display: inline-block;
+            font-family: var(--font-display);
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            font-family: var(--font-display);
+            font-size: 2.5rem;
+            font-weight: 800;
+            line-height: 1.2;
+            background: linear-gradient(to right, #ffffff, #e2e8f0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 8px;
+        }
+
+        .location {
+            font-size: 1.05rem;
+            color: var(--accent-secondary);
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* Divider */
+        .divider {
+            height: 1px;
+            background: linear-gradient(to right, var(--card-border), transparent);
+            margin: 24px 0;
+        }
+
+        /* Section Title */
+        h2 {
+            font-family: var(--font-display);
+            font-size: 1.2rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            margin-bottom: 16px;
+            color: #ffffff;
+        }
+
+        /* Reasons Paragraphs */
+        .reasons-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .reason-item {
+            display: flex;
+            gap: 14px;
+        }
+
+        .reason-num {
+            font-family: var(--font-display);
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--accent-primary);
+            background: rgba(99, 102, 241, 0.1);
+            border-radius: 8px;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        p.description {
+            font-size: 1rem;
+            line-height: 1.6;
+            color: var(--text-secondary);
+        }
+
+        /* Tools Block */
+        .tools-section {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            border-radius: 16px;
+            padding: 20px;
+            margin-top: 30px;
+        }
+
+        .tools-list {
+            font-size: 0.95rem;
+            line-height: 1.5;
+            color: var(--text-secondary);
+        }
+
+        .tools-list strong {
+            color: var(--text-primary);
+        }
+
+        /* Subtle Animation keyframes */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-5px); }
+            100% { transform: translateY(0px); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="profile-card">
+        <div class="accent-dot"></div>
+        
+        <header class="profile-header">
+            <span class="tag">Day 1 Assignment</span>
+            <h1>Rupa Reddy Kunam</h1>
+            <div class="location">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                Hyderabad, India
+            </div>
+        </header>
+
+        <div class="divider"></div>
+
+        <main>
+            <h2>Why I Want to Learn Development</h2>
+            
+            <div class="reasons-list">
+                <div class="reason-item">
+                    <div class="reason-num">1</div>
+                    <p class="description" id="reason-1">
+                        <strong>Building Practical Solutions:</strong> I want to learn web and mobile app development to bring creative ideas to life and build functional, real-world solutions that solve everyday problems for people.
+                    </p>
+                </div>
+                
+                <div class="reason-item">
+                    <div class="reason-num">2</div>
+                    <p class="description" id="reason-2">
+                        <strong>Understanding Full-Stack Workflows:</strong> Mastering both frontend and backend architectures will help me understand the full lifecycle of application development, allowing me to take complete ownership of my projects.
+                    </p>
+                </div>
+                
+                <div class="reason-item">
+                    <div class="reason-num">3</div>
+                    <p class="description" id="reason-3">
+                        <strong>Career Opportunities and Innovation:</strong> The tech industry is evolving rapidly with AI and cross-platform frameworks. Learning these core skills will establish a strong foundation for a career in software engineering and keep me at the cutting edge of digital innovation.
+                    </p>
+                </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <section class="tools-section">
+                <h2>Tools Verified Today</h2>
+                <p class="tools-list" id="tools-paragraph">
+                    Today I configured and verified the following professional tools in my environment: <strong>Google Chrome</strong>, <strong>Visual Studio Code</strong>, <strong>Git</strong>, <strong>Node.js</strong>, and the <strong>Flutter SDK</strong>.
+                </p>
+            </section>
+        </main>
+    </div>
+
+</body>
+</html>
